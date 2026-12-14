@@ -3,20 +3,18 @@ using Microsoft.Extensions.AI;
 using OllamaSharp;
 
 const string ollamaUrl = "http://localhost:11434";
-const string model = "llama3.2-vision:11b";
+const string model = "gemma4:e4b";
 
 var handler = new HttpClientHandler();
 var httpClient = new HttpClient(handler)
 {
     BaseAddress = new Uri(ollamaUrl),
-    Timeout = TimeSpan.FromMinutes(2)
+    Timeout = TimeSpan.FromMinutes(8)
 };
 
 var ollama = new OllamaApiClient(httpClient);
 
 var imageBytes = await File.ReadAllBytesAsync("Images/image.png");
-var base64Image = Convert.ToBase64String(imageBytes);
-var dataUri = $"data:image/png;base64,{base64Image}";
 
 var agent = ollama
     .AsAIAgent(new ChatClientAgentOptions
@@ -33,7 +31,7 @@ var agent = ollama
 
 ChatMessage message = new(ChatRole.User, [
     new TextContent("What do you see in this image?"),
-    new UriContent(dataUri, "image/jpeg")
+    new DataContent(imageBytes, "image/png")
 ]);
 
 Console.WriteLine(await agent.RunAsync(message));

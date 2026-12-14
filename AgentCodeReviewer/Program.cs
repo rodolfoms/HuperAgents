@@ -5,7 +5,7 @@ using OllamaSharp;
 const string agentMarkdownPath = "Agents/code_reviewer.md";
 const string codePath = "Agents/code.txt";
 const string ollamaUrl = "http://localhost:11434";
-const string model = "qwen2.5-coder:7b"; 
+const string model = "gemma4:e4b"; 
 
 var handler = new HttpClientHandler();
 var httpClient = new HttpClient(handler)

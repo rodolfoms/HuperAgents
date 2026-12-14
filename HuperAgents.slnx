@@ -1,7 +1,9 @@
 <Solution>
   <Project Path="AgentCheckImage/AgentCheckImage.csproj" Id="69705b7a-0120-461d-86d8-c71c36f12d53" />
   <Project Path="AgentCodeReviewer/AgentCodeReviewer.csproj" Id="b8c1f79e-bb44-43a0-b705-26328acf0ffd" />
+  <Project Path="AgentMiddleware/AgentMiddleware.csproj" Id="89f8d36e-1a99-439c-8111-21cf4132910d" />
   <Project Path="AgentSchemeReviewer/AgentSchemeReviewer.csproj" />
+  <Project Path="AgentSession/AgentSession.csproj" Id="8ef42a00-0eab-4463-b4d9-fd0e93e9bff3" />
   <Project Path="AgentSupport/AgentSupport.csproj" />
   <Project Path="AgentTools/AgentTools.csproj" />
 </Solution>
